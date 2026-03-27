@@ -103,7 +103,8 @@
 }
 
 /* ─── Upload Form ───────────────────────────────────────────────── */
-.uploadSection, .uploadedSection {
+.uploadSection,
+.uploadedSection {
   background: var(--white);
   border-radius: 20px;
   padding: 36px 32px;
@@ -111,7 +112,8 @@
   border: 1px solid var(--pink-pale);
 }
 
-.uploadSection h2, .uploadedSection h2 {
+.uploadSection h2,
+.uploadedSection h2 {
   font-family: var(--font-display);
   font-size: 1.4rem;
   color: var(--magenta-dark);
@@ -259,8 +261,15 @@
 }
 
 @keyframes progressPulse {
-  0%, 100% { opacity: 0.8; }
-  50% { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 /* ─── Uploaded Looks List ───────────────────────────────────────── */
@@ -302,7 +311,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(139,26,94,0.15);
+  background: rgba(139, 26, 94, 0.15);
   font-size: 0.65rem;
   font-weight: 600;
   color: var(--magenta);
@@ -358,9 +367,22 @@
   transition: opacity 0.2s;
   flex-shrink: 0;
 }
-.deleteBtn:hover { opacity: 1; }
+
+.deleteBtn:hover {
+  opacity: 1;
+}
 
 /* ─── Responsive ────────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .dashGrid { grid-template-columns: 1fr; }
+  .dashGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.loadingText,
+.emptyText {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  text-align: center;
+  padding: 24px 0;
 }

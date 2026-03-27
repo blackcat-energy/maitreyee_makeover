@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import toast from 'react-hot-toast';
@@ -80,7 +80,16 @@ function AdminDashboard() {
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [uploadedLooks, setUploadedLooks] = useState([]);
+  const [loadingLooks, setLoadingLooks] = useState(true);
   const fileRef = useRef(null);
+
+  useEffect(() => {
+    fetch('/api/looks')
+      .then(r => r.json())
+      .then(data => setUploadedLooks(data.looks || []))
+      .catch(() => { })
+      .finally(() => setLoadingLooks(false));
+  }, []);
 
   const handleFilePick = (e) => {
     const picked = Array.from(e.target.files);
@@ -245,17 +254,21 @@ function AdminDashboard() {
           </form>
         </div>
 
-        {/* Uploaded Looks This Session */}
-        {uploadedLooks.length > 0 && (
-          <div className={styles.uploadedSection}>
-            <h2>Uploaded This Session</h2>
+        {/* All Looks */}
+        <div className={styles.uploadedSection}>
+          <h2>All Looks ({uploadedLooks.length})</h2>
+          {loadingLooks ? (
+            <p className={styles.loadingText}>Loading looks…</p>
+          ) : uploadedLooks.length === 0 ? (
+            <p className={styles.emptyText}>No looks uploaded yet.</p>
+          ) : (
             <div className={styles.looksList}>
               {uploadedLooks.map(look => (
                 <UploadedLookCard key={look._id} look={look} onDelete={handleDelete} />
               ))}
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );
