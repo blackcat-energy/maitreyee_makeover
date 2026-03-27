@@ -1,0 +1,69 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background-color: #1a0a0a;
+  background-image: url('/hero-bg.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* Dims the photo so text pops */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 4, 4, 0.55);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  padding: 0 24px;
+  animation: fadeUp 1.1s ease forwards;
+}
+
+.name {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  font-size: clamp(4rem, 10vw, 9rem);
+  color: #ffffff;
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(201, 168, 76, 0.3);
+  margin-bottom: 16px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.tagline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1rem, 2.2vw, 1.45rem);
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .name {
+    font-size: clamp(3rem, 16vw, 5rem);
+  }
+}

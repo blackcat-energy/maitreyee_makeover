@@ -1,0 +1,366 @@
+/* ─── Login ─────────────────────────────────────────────────────── */
+.loginWrap {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--pink-pale), var(--cream));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.loginCard {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 48px 40px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--pink-light);
+  text-align: center;
+}
+
+.loginIcon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.loginCard h1 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--magenta-dark);
+  margin-bottom: 8px;
+}
+
+.loginCard p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 28px;
+}
+
+.loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.loginForm input {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 13px 16px;
+  border: 1.5px solid var(--pink-light);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--text-dark);
+  outline: none;
+  text-align: center;
+  letter-spacing: 0.1em;
+  transition: all 0.25s;
+}
+
+.loginForm input:focus {
+  border-color: var(--magenta);
+  background: var(--white);
+}
+
+.error {
+  font-size: 0.82rem;
+  color: #c0392b;
+  text-align: center;
+}
+
+/* ─── Dashboard ─────────────────────────────────────────────────── */
+.dashboard {
+  min-height: 100vh;
+  background: var(--cream);
+  padding: 40px 24px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.dashHeader {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.dashHeader h1 {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--magenta-dark);
+  margin-bottom: 8px;
+}
+
+.dashHeader p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.dashGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ─── Upload Form ───────────────────────────────────────────────── */
+.uploadSection, .uploadedSection {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--pink-pale);
+}
+
+.uploadSection h2, .uploadedSection h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--magenta-dark);
+  margin-bottom: 24px;
+}
+
+.uploadForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--magenta-dark);
+}
+
+.field input {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 13px 16px;
+  border: 1.5px solid var(--pink-light);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--text-dark);
+  outline: none;
+  transition: all 0.25s;
+}
+
+.field input:focus {
+  border-color: var(--magenta);
+  background: var(--white);
+}
+
+/* Category toggle */
+.catToggle {
+  display: flex;
+  gap: 10px;
+}
+
+.catBtn {
+  flex: 1;
+  padding: 11px 20px;
+  border: 1.5px solid var(--pink-light);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-mid);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.catBtnActive {
+  background: linear-gradient(135deg, var(--magenta), var(--pink-deep));
+  border-color: transparent;
+  color: var(--white);
+  box-shadow: 0 4px 16px rgba(139, 26, 94, 0.3);
+}
+
+/* Drop Zone */
+.dropZone {
+  border: 2px dashed var(--pink-light);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  background: var(--pink-pale);
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dropZone:hover {
+  border-color: var(--magenta);
+  background: var(--pink-light);
+}
+
+.dropIcon {
+  font-size: 2.5rem;
+  display: block;
+}
+
+.dropZone p {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  font-weight: 400;
+}
+
+.dropZone small {
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.previewImg {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.fileCount {
+  font-size: 0.8rem;
+  color: var(--magenta);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Progress Bar */
+.progressBar {
+  width: 100%;
+  height: 4px;
+  background: var(--pink-pale);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--magenta), var(--gold));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  animation: progressPulse 1.5s ease infinite;
+}
+
+@keyframes progressPulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+/* ─── Uploaded Looks List ───────────────────────────────────────── */
+.looksList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lookCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  background: var(--pink-pale);
+  border-radius: 14px;
+  border: 1px solid var(--pink-light);
+  position: relative;
+}
+
+.lookImgGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.lookThumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.moreImages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(139,26,94,0.15);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--magenta);
+}
+
+.lookInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.lookInfo h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--magenta-dark);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lookInfo p {
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+.catBadge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 10px;
+  border-radius: 50px;
+  margin-bottom: 4px;
+}
+
+.catBadge.makeup {
+  background: var(--pink-light);
+  color: var(--magenta-dark);
+}
+
+.catBadge.hairdo {
+  background: #e8f4e8;
+  color: #2d6a2d;
+}
+
+.deleteBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+}
+.deleteBtn:hover { opacity: 1; }
+
+/* ─── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .dashGrid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,229 @@
+.section {
+  padding: 100px 0;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.section::before {
+  content: '✿';
+  position: absolute;
+  top: -20px;
+  right: 10%;
+  font-size: 15rem;
+  opacity: 0.03;
+  color: var(--magenta);
+  pointer-events: none;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.inner.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Text Side ─────────────────────────────────────────────────── */
+.label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+/* ─── Language Toggle ───────────────────────────────────────────── */
+.langToggle {
+  display: flex;
+  gap: 0;
+  margin-bottom: 28px;
+  background: var(--pink-pale);
+  border-radius: 50px;
+  padding: 4px;
+  width: fit-content;
+  border: 1.5px solid var(--pink-light);
+}
+
+.langBtn {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 9px 22px;
+  border: none;
+  border-radius: 50px;
+  background: transparent;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.04em;
+  position: relative;
+}
+
+/* Hindi/Bengali buttons use their native font */
+.langBtn:nth-child(2) { font-family: var(--font-hindi); font-size: 0.9rem; }
+.langBtn:nth-child(3) { font-family: var(--font-bengali); font-size: 0.9rem; }
+
+.langActive {
+  background: linear-gradient(135deg, var(--magenta), var(--pink-deep)) !important;
+  color: var(--white) !important;
+  box-shadow: 0 4px 16px rgba(139, 26, 94, 0.35);
+}
+
+/* ─── Bio ───────────────────────────────────────────────────────── */
+.bio {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bio.fading {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.bio.hindi { font-family: var(--font-hindi); }
+.bio.bengali { font-family: var(--font-bengali); }
+
+.para {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--text-mid);
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.signature {
+  margin-top: 32px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--magenta-dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.signature::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* ─── Photo Side ────────────────────────────────────────────────── */
+.photoSide {
+  position: relative;
+}
+
+.photoFrame {
+  position: relative;
+  border-radius: 50% 50% 45% 55% / 55% 45% 55% 45%;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  max-height: 520px;
+  background: linear-gradient(135deg, var(--pink-light), var(--pink-pale));
+}
+
+.photoDecor1 {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  border: 2px dashed var(--pink-light);
+  border-radius: 50% 50% 45% 55% / 55% 45% 55% 45%;
+  z-index: -1;
+}
+
+.photoDecor2 {
+  position: absolute;
+  top: -18px;
+  left: -18px;
+  right: -18px;
+  bottom: -18px;
+  border: 1px solid var(--gold-light);
+  border-radius: 50% 50% 45% 55% / 55% 45% 55% 45%;
+  z-index: -2;
+  opacity: 0.4;
+}
+
+.photoPlaceholder {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.circleImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+
+.photoPlaceholder span { font-size: 4rem; }
+
+.photoPlaceholder p {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--magenta-dark);
+}
+
+.photoPlaceholder small {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  font-family: monospace;
+}
+
+/* ─── Experience Badge ──────────────────────────────────────────── */
+.expBadge {
+  position: absolute;
+  bottom: 30px;
+  right: 25px;
+  background: linear-gradient(135deg, var(--magenta-dark), var(--magenta));
+  color: var(--white);
+  border-radius: 20px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 30px rgba(139, 26, 94, 0.4);
+}
+
+.expBadge strong {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gold-light);
+}
+
+.expBadge span {
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+/* ─── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .textSide { order: 2; }
+  .photoSide { order: 1; max-width: 360px; margin: 0 auto; }
+  .expBadge { right: 0; }
+}
